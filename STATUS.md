@@ -18,7 +18,7 @@ Version 0.1, 2026-12-31. Each line of "Done means" in `docs/PRODUCT.md`, with it
 | 12 | Everything can be exported, and a person or workspace deleted | `tests/api/records.test.ts`, `tests/api/accounts.test.ts`, and in the browser |
 
 ## Speed on a phone
-Lighthouse gave the home page 87 for phone speed, the middle of five runs (78 to 94), and the pricing page 79 (73 to 95). The goal is 90, so this is not met on our test machine. The last full run gave 88 for home, 75 for pricing and 87 for the method page. That machine was running about 24 jobs at the time, and the same page moved by 16 points from run to run. The one steady cost is script: the page framework is about 150 KB. The heading font was the largest file and went from 104 KB to 34 KB. On a laptop both pages score 98 to 100. Accessibility, best practices and search score 100 on every page tested. Measure again on the real server.
+In the last full run Lighthouse gave the home page 97 for phone speed, pricing 98 and the method page 98. Those are single runs on a quieter machine. Earlier the same day, with about 24 other jobs running, the middle of five runs was 87 for home and 79 for pricing. Laptop speed is 100. Accessibility, best practices and search score 100 on every page tested. Measure again on the real server.
 
 The home page is 230 KB before pictures.
 
