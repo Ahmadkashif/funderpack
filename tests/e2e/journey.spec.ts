@@ -61,6 +61,21 @@ test("from sign-up to a sent report, with a photo and a second spelling", async 
   await page.getByRole("button", { name: "Mark as sent" }).click();
   await expect(page.getByText("Marked as sent on")).toBeVisible();
   await checkPage(page);
+  // Opened again, the report follows the records. The copy that was sent stays, to read and to download.
+  await page.getByRole("button", { name: "Open again" }).click();
+  await page.getByRole("button", { name: "Yes, open again" }).click();
+  await expect(page.getByRole("button", { name: "Mark as sent" })).toBeVisible();
+  await checkPage(page);
+  await page.getByRole("link", { name: /^Sent .* by / }).click();
+  await expect(page.getByText("It can't be changed.")).toBeVisible();
+  await expect(page.locator("button.figure").first()).toHaveText("3");
+  const [copy] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "PDF" }).click()]);
+  expect(copy.suggestedFilename()).toMatch(/^City of Elm October to December sent \d{4}-\d{2}-\d{2}\.pdf$/);
+  await checkPage(page);
+  await page.getByRole("link", { name: "The report as it is now" }).click();
+  await page.getByRole("button", { name: "Delete report" }).click();
+  await expect(page.getByText("The copy of what was sent goes too.")).toBeVisible();
+  await page.getByRole("button", { name: "Keep it" }).click();
   expect(errors).toEqual([]);
 });
 

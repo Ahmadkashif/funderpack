@@ -37,7 +37,7 @@ Small programs that report to a city's Community Development Block Grant (CDBG) 
 7. Two funders with different dates and programs get right numbers from one set of records.
 8. No participant's name appears in a report, its file or its file name. Staff words that contain one are flagged.
 9. Groups under five can be hidden, and the hidden number cannot be worked out from the total.
-10. A sent report keeps its numbers. Later changes are listed beside it.
+10. A sent report keeps its numbers. Later changes are listed beside it. A copy of every sent version stays when the report is opened again, and only an owner can delete a report that was sent.
 11. One workspace can never see another's people, sheets or reports.
 12. Everything can be exported, and a person or a whole workspace can be deleted.
 
