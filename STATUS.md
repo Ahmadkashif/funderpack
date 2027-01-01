@@ -13,16 +13,18 @@ Version 0.1, 2026-12-31. Each line of "Done means" in `docs/PRODUCT.md`, with it
 | 7 | Two funders with other dates and programs get right numbers from one set of records | `tests/unit/count.test.ts`, `tests/api/records.test.ts` |
 | 8 | No participant's name in a report, its file or its file name | `tests/api/records.test.ts`, "Word, PDF and CSV carry the numbers and no names". It searches Word and CSV. The PDF is made from the same rows |
 | 9 | Small groups can be hidden and cannot be worked out from the total | `tests/unit/count.test.ts`, `tests/unit/report.test.ts` |
-| 10 | A sent report keeps its numbers and lists later changes | `tests/api/records.test.ts` |
+| 10 | A sent report keeps its numbers and lists later changes. Every sent version stays when the report is opened again, and only an owner can delete a sent report | `tests/api/records.test.ts`; `tests/api/finished.test.ts`; the sign-up test in the browser |
 | 11 | One workspace never sees another's records | `tests/api/isolation.test.ts`, every route |
 | 12 | Everything can be exported, and a person or workspace deleted | `tests/api/records.test.ts`, `tests/api/accounts.test.ts`, and in the browser |
 
 ## Speed on a phone
-In the last full run Lighthouse gave the home page 97 for phone speed, pricing 98 and the method page 98. Those are single runs on a quieter machine. Earlier the same day, with about 24 other jobs running, the middle of five runs was 87 for home and 79 for pricing. Laptop speed is 100. Accessibility, best practices and search score 100 on every page tested. Measure again on the real server.
+In the full run on January 1, 2027 Lighthouse gave these for phone speed: home 97, how it works 98, help 93, pricing 90. An earlier run gave pricing 98 and the method page 98. Those are single runs. With about 24 other jobs on the computer, the middle of five runs was 87 for home and 79 for pricing. Laptop speed is 98 to 100. Accessibility, best practices and search score 100 on every page tested. Measure again on the real server.
 
 The home page is 230 KB before pictures.
 
 ## Limits
+- Until January 1, 2027, opening a sent report again erased what was sent. Those copies can't be brought back, and the report says so. It is marked as sent from the history where its title is the only one of its kind in the workspace.
+- People, sessions and sheets behind a sent report can still be deleted by any member, because a person may ask for it. The sent numbers stay, and the report lists what is no longer counted.
 - Nobody has opened the Word file in Word itself. We checked that its parts are valid and its text is right.
 - Tested with made-up sheets only. The names on them are cut from real handwriting, but real sheets will be messier. Try it on real sheets from two or three programs before charging money.
 - Without birth dates, the count can still be too high. See the README.

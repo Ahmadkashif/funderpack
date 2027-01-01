@@ -80,6 +80,7 @@ Photos are read on your own server. The library that runs the reader, `onnxrunti
 
 ## How your records are kept
 - Names, phones, birth dates and pictures of handwriting are encrypted in the database with AES-256-GCM. The photo of the whole sheet is a plain file in the data folder until somebody deletes it, so encrypt the server's disk.
+- A copy of every report you send is kept, also when you open it again. Only an owner can delete a report that was sent.
 - Every read and write is held to one workspace, and tests try to cross that line on every route.
 - Reports, their file names and the history use codes, not names.
 - Passwords are hashed. Changes from other websites are refused. Sign-in attempts are limited. Uploads are checked by their contents.

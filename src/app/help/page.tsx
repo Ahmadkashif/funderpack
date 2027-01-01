@@ -10,6 +10,8 @@ const QA: [string, string][] = [
   ["Somebody signed twice on one day.", "They count as one person and one visit."],
   ["I joined two people by mistake.", "Open People, then Answers so far, and press Undo. No visit was moved, so the numbers go back."],
   ["Can a funder see names?", "No. Reports hold counts only. We also check the words you write, and stop you marking a report as sent if they contain the full name of somebody on file. A first name alone is not caught, so read your words once more."],
+  ["Can I change a report after I sent it?", "Yes. Press Open again, correct it, and mark it as sent again. A copy is kept of each time you sent it. Find the copies under Sent before, to read or download."],
+  ["Who can delete a report?", "Anyone in the workspace can delete a draft that was never sent. Once a report was sent, only an owner can delete it, also after somebody opened it again."],
   ["How do I get my data out?", "Download the people list from People, and everything else from Workspace. In the full export, names stay sealed, so take both."],
   ["How do I delete a person?", "Open the person and press Delete person. Their visits go too, and numbers in draft reports change."],
 ];

@@ -21,7 +21,7 @@ export const ReportIn = z.object({ funder_id: id, title: z.string().trim().min(1
 export const Words = z.record(z.string().max(60), z.string().max(8000));
 
 export type FunderRow = { id: string; name: string; layout: string; programs: string; hide_under: number; blocks: string | null };
-export type ReportRow = { id: string; funder_id: string; title: string; from_date: string; to_date: string; due: string | null; words: string; state: "draft" | "sent"; sent_at: string | null; sent_on: string | null; sent_by: string | null; snapshot: string | null; created_at: string };
+export type ReportRow = { id: string; funder_id: string; title: string; from_date: string; to_date: string; due: string | null; words: string; state: "draft" | "sent"; sent_at: string | null; sent_on: string | null; sent_by: string | null; snapshot: string | null; finished_at: string | null; created_at: string };
 
 /** Turns the request into a row. */
 export function funderFields({ questions, ...f }: Partial<z.infer<typeof FunderIn>>): Record<string, unknown> {
@@ -57,12 +57,18 @@ export function build(ws: Space, row: ReportRow): { funder: FunderRow; now: Repo
 
 const sentOnly = (row: ReportRow) => row.state === "sent";
 
-/** Keeps the numbers as they are today. */
-export function markSent(ws: Space, reportId: string, by: string): ReportRow {
+/** Keeps the numbers as they are today, and a copy of the whole report that stays when it is opened again. */
+export function markSent(ws: Space, reportId: string, by: string, at = { sent_at: new Date().toISOString(), sent_on: today(ws) }): ReportRow {
   const row = ws.data.get<ReportRow>("report", reportId, "That report");
   if (row.state === "sent") throw new Oops(409, "This report is already marked as sent.");
   const b = build(ws, row);
   if (b.names.length) throw new Oops(409, `Take ${b.names.join(", ")} out of your words first. Reports must not name participants.`);
-  return ws.data.update<ReportRow>("report", reportId, { state: "sent", sent_at: new Date().toISOString(), sent_on: today(ws), sent_by: by, snapshot: JSON.stringify(b.now) });
+  const made = JSON.stringify(b.now), { name } = db().prepare("select name from organization where id = ?").get(ws.id) as { name: string };
+  return db().transaction(() => {
+    ws.data.update("report", reportId, { state: "sent", ...at, sent_by: by, snapshot: made });
+    ws.data.insert("report_version", { report_id: reportId, funder: b.funder.name, organization: name, title: row.title, from_date: row.from_date, to_date: row.to_date, made, ...at, sent_by: by });
+    return ws.data.get<ReportRow>("report", reportId); // read again, because the database adds its mark after the change
+  })();
 }
+/** The copy of what was sent stays. */
 export const reopen = (ws: Space, reportId: string) => ws.data.update<ReportRow>("report", reportId, { state: "draft", sent_at: null, sent_on: null, sent_by: null, snapshot: null }, "That report");
