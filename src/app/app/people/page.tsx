@@ -5,6 +5,7 @@ import { ImportForm, PersonForm, SamePerson } from "@/client/forms";
 import { INCOMES, RACES } from "@/engine/report/cdbg";
 import { pairChoices, people, register, wholePeople } from "@/product/records";
 import { pageWorkspace } from "@/server/page";
+import { dayOf } from "@/server/zone";
 
 export const metadata: Metadata = { title: "People" };
 const NEED = [["race", "race"], ["hispanic", "ethnicity"], ["income", "income"], ["female_head", "head of household"]] as const;
@@ -23,7 +24,7 @@ export default async function Page() {
       <details className="sheet"><summary>Add many people at once</summary><div style={{ marginTop: "1rem" }}><ImportForm /></div></details>
       {list.length > 0 ? <div className="sheet scroll" role="region" aria-label="Everyone on file" tabIndex={0}><p><a href="/api/people/list" download>Download this list</a></p><table><thead><tr><th scope="col">Code</th><th scope="col">Name</th><th scope="col">Still missing</th></tr></thead>
         <tbody>{list.map((p) => { const lack = NEED.filter(([k]) => !p.answers[k]).map(([, n]) => n); return <tr key={p.id}><td className="num">{p.code}</td><td><Link href={`/app/people/${p.id}`}>{p.name}</Link>{p.records.length > 1 && <><br /><small>{p.records.length} records joined</small></>}</td><td>{lack.join(", ") || <span className="soft">Nothing</span>}</td></tr>; })}</tbody></table></div> : <p>Nobody yet. People are also added when you check a sign-in sheet.</p>}
-      {said.length > 0 && <details className="sheet"><summary>Answers so far ({said.length})</summary><ul className="list">{said.map((c) => <li className="row apart" key={c.id}><span>{raw.get(c.a)!.name} and {raw.get(c.b)!.name}: {c.same ? "same person" : "two people"} <small>{c.decided_by}, {c.created_at.slice(0, 10)}</small></span><Do path={`/api/pairs/${c.id}`} method="DELETE">Undo</Do></li>)}</ul></details>}
+      {said.length > 0 && <details className="sheet"><summary>Answers so far ({said.length})</summary><ul className="list">{said.map((c) => <li className="row apart" key={c.id}><span>{raw.get(c.a)!.name} and {raw.get(c.b)!.name}: {c.same ? "same person" : "two people"} <small>{c.decided_by}, {dayOf(ws, c.created_at)}</small></span><Do path={`/api/pairs/${c.id}`} method="DELETE">Undo</Do></li>)}</ul></details>}
     </>
   );
 }

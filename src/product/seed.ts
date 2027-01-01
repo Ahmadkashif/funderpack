@@ -37,7 +37,7 @@ export function seedSample({ id, data }: { id: string; data: Scoped }) {
   // A report that went out in October, and a visit somebody found on a loose sheet afterwards.
   const sent = data.insert<{ id: string }>("report", { funder_id: city.id, title: "July to September 2026", from_date: "2026-07-01", to_date: "2026-09-30", due: "2026-10-15", words: { did: "We held three lunches with a short talk on health or money." } });
   markSent(ws, sent.id, "Dana, office");
-  data.update("report", sent.id, { sent_at: "2026-10-09T15:20:00.000Z" });
+  data.update("report", sent.id, { sent_at: "2026-10-09T15:20:00.000Z", sent_on: "2026-10-09" });
   data.insert("visit", { session_id: held[2]!.id, person_id: folk[5]!.id });
   const line = db().prepare("insert into audit (workspace_id, user_name, action, subject, at) values (?, ?, ?, ?, ?)");
   for (const [at, who, action, subject] of [
