@@ -4,6 +4,7 @@ import type { Field } from "../engine/count/count.ts";
 import { type Block, LAYOUTS, type Report, makeReport, moved, namesIn } from "../engine/report/report.ts";
 import { db } from "../server/db.ts";
 import { Oops } from "../server/errors.ts";
+import { today } from "../server/zone.ts";
 import { type ProgramRow, type Space, people, recordsOf, register } from "./records.ts";
 
 const id = z.string().min(1).max(64);
@@ -20,7 +21,7 @@ export const ReportIn = z.object({ funder_id: id, title: z.string().trim().min(1
 export const Words = z.record(z.string().max(60), z.string().max(8000));
 
 export type FunderRow = { id: string; name: string; layout: string; programs: string; hide_under: number; blocks: string | null };
-export type ReportRow = { id: string; funder_id: string; title: string; from_date: string; to_date: string; due: string | null; words: string; state: "draft" | "sent"; sent_at: string | null; sent_by: string | null; snapshot: string | null; created_at: string };
+export type ReportRow = { id: string; funder_id: string; title: string; from_date: string; to_date: string; due: string | null; words: string; state: "draft" | "sent"; sent_at: string | null; sent_on: string | null; sent_by: string | null; snapshot: string | null; created_at: string };
 
 /** Turns the request into a row. */
 export function funderFields({ questions, ...f }: Partial<z.infer<typeof FunderIn>>): Record<string, unknown> {
@@ -62,6 +63,6 @@ export function markSent(ws: Space, reportId: string, by: string): ReportRow {
   if (row.state === "sent") throw new Oops(409, "This report is already marked as sent.");
   const b = build(ws, row);
   if (b.names.length) throw new Oops(409, `Take ${b.names.join(", ")} out of your words first. Reports must not name participants.`);
-  return ws.data.update<ReportRow>("report", reportId, { state: "sent", sent_at: new Date().toISOString(), sent_by: by, snapshot: JSON.stringify(b.now) });
+  return ws.data.update<ReportRow>("report", reportId, { state: "sent", sent_at: new Date().toISOString(), sent_on: today(ws), sent_by: by, snapshot: JSON.stringify(b.now) });
 }
-export const reopen = (ws: Space, reportId: string) => ws.data.update<ReportRow>("report", reportId, { state: "draft", sent_at: null, sent_by: null, snapshot: null }, "That report");
+export const reopen = (ws: Space, reportId: string) => ws.data.update<ReportRow>("report", reportId, { state: "draft", sent_at: null, sent_on: null, sent_by: null, snapshot: null }, "That report");

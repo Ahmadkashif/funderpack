@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <>
       <p className="noprint"><Link href="/app/reports">All reports</Link></p>
       <h1>{funder.name}</h1>
-      <p>{row.title}. {nice(row.from_date)} to {nice(row.to_date)}.{row.due && ` Due ${nice(row.due)}.`}{sent && ` Marked as sent on ${nice(row.sent_at!)} by ${row.sent_by}.`}</p>
+      <p>{row.title}. {nice(row.from_date)} to {nice(row.to_date)}.{row.due && ` Due ${nice(row.due)}.`}{sent && ` Marked as sent on ${nice(row.sent_on!)} by ${row.sent_by}.`}</p>
       {changes.length > 0 && <div className="look"><h2>Numbers moved since you sent this</h2><ul>{changes.map((c) => <li key={c.block + c.label}>{c.block === c.label ? c.label : `${c.block}, ${c.label}`}: sent {c.was}, now {c.is}{c.gone.length + c.added.length > 0 && <small> ({[...c.added.map((p) => `added ${code.get(p) ?? "a person"}`), ...c.gone.map((p) => `no longer counted ${code.get(p) ?? "a deleted or joined record"}`)].join(", ")})</small>}</li>)}</ul></div>}
       {!sent && now.checks.length > 0 && <section aria-labelledby="ch"><h2 id="ch">Before you send</h2>{now.checks.map((c) => <div className="look" key={c.text}><p>{c.text}{c.people && <> <small>{c.people.slice(0, 8).map((p, i) => <span key={p}>{i > 0 && ", "}<Link href={`/app/people/${p}`}>{code.get(p)}</Link></span>)}{c.people.length > 8 && ` and ${c.people.length - 8} more`}</small></>}</p></div>)}</section>}
       <article className={`sheet ${sent ? "copy" : ""}`}><p className="soft noprint">Press any number to see the records behind it.</p>{shown.blocks.map(block)}</article>

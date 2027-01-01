@@ -38,7 +38,7 @@ The home page is 230 KB before pictures.
 - [ ] A person who knows CDBG reporting checks the city layout.
 
 ## Changed in the shared kit
-The notes example, the Files page and the share links were taken out. The home, website and account pages have our own design. Nothing in `src/server` was changed.
+The notes example, the Files page and the share links were taken out. The home, website and account pages have our own design. Nothing in `src/server` was changed by hand. The time zone of a workspace was added there on January 1, 2027, the same as in the kit.
 
 ## Usage data
 Next.js and the Stripe library can send usage data. Both are switched off (`tests/api/usage-data.test.ts`).

@@ -105,7 +105,7 @@ test("a pasted list, an outcome and a funder's own questions", async () => {
   const { report } = await p.ok("POST", "/api/reports", { funder_id: funder.id, title: "Q", ...quarter, due: "2027-01-05" });
   const { made } = await p.ok("GET", `/api/reports/${report.id}`);
   expect(made.blocks.map((b: { label: string; cells: Cell[] }) => [b.label, b.cells[0]?.shown])).toEqual([["How many children improved?", "1"], ["Tell us more", undefined]]);
-  expect(await remind("2026-12-31")).toBe(1);
-  expect(await remind("2026-12-31")).toBe(0);
+  expect(await remind(Date.parse("2026-12-31T17:00:00Z"))).toBe(1);
+  expect(await remind(Date.parse("2026-12-31T17:00:00Z"))).toBe(0);
   expect(lastMail(p.email)?.subject).toBe("Due 2027-01-05: Trust");
 });
