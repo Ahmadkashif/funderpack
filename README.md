@@ -13,7 +13,7 @@ You need Node 24.
 npm install
 npm run dev
 ```
-Open http://127.0.0.1:5221 and press "Try it with sample data". `npm run seed` makes an account with sample data and prints its password.
+Open http://127.0.0.1:5221 and press "Try it with sample data". The sample is always on January 4, 2027, so its due dates never pass. `npm run seed` makes an account with sample data and prints its password. That account uses the real date.
 
 With Docker: `docker compose up --build`, then open the same address.
 

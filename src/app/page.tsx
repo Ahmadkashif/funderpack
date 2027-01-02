@@ -24,7 +24,7 @@ export default function Home() {
       </section>
       <section className="wide split">
         <div><h2>Pat Nolan and Patricia Nolan are one person</h2><p>Or are they? FunderPack asks, and says why it asks. Your answer is kept, and you can undo it. It never joins two people with different birth dates by itself.</p></div>
-        <img className="shot" src="/shots/same.webp" alt="A question asking if Patricia Nolan and Pat Nolan are the same person, with the reasons" width={1200} height={249} loading="lazy" />
+        <img className="shot" src="/shots/same.webp" alt="A question asking if Patricia Nolan and Pat Nolan are the same person, with the reasons" width={1200} height={304} loading="lazy" />
       </section>
       <section className="wide split">
         <div><h2>&ldquo;Where does this number come from?&rdquo;</h2><p>Press it. Every number opens the people and the sessions behind it. If a record changes after you send a report, FunderPack tells you which numbers moved.</p><p>Names stay out of the report. Your funder gets counts, and you keep the list.</p></div>

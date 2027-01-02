@@ -22,15 +22,24 @@ In the full run on January 1, 2027 Lighthouse gave these for phone speed: home 9
 
 The home page is 230 KB before pictures.
 
+## Fixed on January 2, 2027
+- The question "Is this the same person as" stayed on the sheet only until the page was loaded again. Now it is found again each time, until somebody answers (`tests/api/records.test.ts`, and the sign-up test in the browser).
+- "Not shown" in a table had no reason beside it, and twice in a row it looked like a mistake. One line under the table now says why, on the page and in the Word, PDF and CSV files (`tests/unit/report.test.ts`).
+- Sample: the foundation has no name that a real one could have, one person was renamed, the ZIP codes belong to no place, no due date falls on a weekend, and the sample always shows January 4, 2027 (`tests/api/sample.test.ts`).
+- Help and the method page say that no line of the city report was compared with HUD's own form.
+
+Tests on that day: 114 of 114 unit and API tests, 12 of 12 browser tests on laptop and phone.
+
 ## Limits
 - Until January 1, 2027, opening a sent report again erased what was sent. Those copies can't be brought back, and the report says so. It is marked as sent from the history where its title is the only one of its kind in the workspace.
 - People, sessions and sheets behind a sent report can still be deleted by any member, because a person may ask for it. The sent numbers stay, and the report lists what is no longer counted.
 - Nobody has opened the Word file in Word itself. We checked that its parts are valid and its text is right.
 - Tested with made-up sheets only. The names on them are cut from real handwriting, but real sheets will be messier. Try it on real sheets from two or three programs before charging money.
 - Without birth dates, the count can still be too high. See the README.
-- The city layout follows Manchester, CT and Boise, ID. HUD's own pages refused our automated visit, so nobody has compared the layout with them.
+- The city layout follows Manchester, CT and Boise, ID. HUD's own pages refused our automated visit, so nobody has compared the layout with them. That includes the lines "Above moderate income" and "Asian and White". The method page and Help say so.
 - The name check in staff words finds full names only.
 - The due-date email goes out from the running app. If the app is asleep at that hour, it goes out at the next one.
+- The sample shows January 4, 2027 whatever the real day is, and says so at the top. Dates that a visitor types are kept as typed, so a session dated later falls outside the sample's reports.
 
 ## Before launch
 - [ ] Lawyer's review of `/privacy` and `/terms`. Both are drafts.
@@ -40,7 +49,7 @@ The home page is 230 KB before pictures.
 - [ ] A person who knows CDBG reporting checks the city layout.
 
 ## Changed in the shared kit
-The notes example, the Files page and the share links were taken out. The home, website and account pages have our own design. Nothing in `src/server` was changed by hand. The time zone of a workspace was added there on January 1, 2027, the same as in the kit.
+The notes example, the Files page and the share links were taken out. The home, website and account pages have our own design. In `src/server`, only `zone.ts` was changed by hand: a visitor's sample always has the day in `product.config.ts` (`sampleDay`). A real workspace never does (`tests/api/sample.test.ts`). The time zone of a workspace was added there on January 1, 2027, the same as in the kit.
 
 ## Usage data
 Next.js and the Stripe library can send usage data. Both are switched off (`tests/api/usage-data.test.ts`).

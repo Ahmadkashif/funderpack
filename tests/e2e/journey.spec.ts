@@ -20,7 +20,7 @@ test("from sign-up to a sent report, with a photo and a second spelling", async 
 
   await page.goto("/app/people");
   await page.getByText("Add many people at once").click();
-  await page.getByLabel("Paste rows from your spreadsheet").fill("Name,Birth date,ZIP\nMaria Lopez,1950-02-03,06040\nJames Carter,1948-07-09,06040\nPatricia Nolan,1951-01-30,06042");
+  await page.getByLabel("Paste rows from your spreadsheet").fill("Name,Birth date,ZIP\nMaria Lopez,1950-02-03,69901\nJames Carter,1948-07-09,69901\nPatricia Nolan,1951-01-30,69902");
   await page.getByRole("button", { name: "Add these people" }).click();
   await expect(page.getByText("Added 3.")).toBeVisible();
   await checkPage(page);
@@ -43,6 +43,9 @@ test("from sign-up to a sent report, with a photo and a second spelling", async 
   await row.getByRole("button", { name: "Save", exact: true }).click();
   await expect(row.getByText("Is this the same person as")).toBeVisible();
   await checkPage(page);
+  // Loading the page again keeps the question.
+  await page.reload();
+  await expect(row.getByText("Is this the same person as")).toBeVisible();
   await row.getByRole("button", { name: "Same person" }).click();
   await expect(row.getByText("Is this the same person as")).toHaveCount(0);
 
@@ -83,7 +86,9 @@ test("the sample: a number opens its records, and the file has no names", async 
   await page.goto("/");
   await page.getByRole("button", { name: "Try it with sample data" }).click();
   await page.waitForURL("**/app");
-  await expect(page.getByText("This is sample data")).toBeVisible();
+  await expect(page.getByText("This is sample data, set to Jan 4, 2027")).toBeVisible();
+  await expect(page.getByText("Due Jan 15, 2027")).toBeVisible();
+  await expect(page.getByText("Late, due")).toHaveCount(0);
   // Read the made-up sheet, which is a photo taken at an angle.
   await page.goto("/app/sessions");
   await page.getByRole("link", { name: "Tuesday lunch" }).first().click();

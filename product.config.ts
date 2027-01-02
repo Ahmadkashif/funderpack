@@ -17,6 +17,8 @@ export const product = {
   slug: "funderpack",
   port: 5221,
   trialDays: 30,
+  /** The day it always is in a visitor's sample workspace, so its due dates never pass. Move it together with the dates in src/product/seed.ts. */
+  sampleDay: "2027-01-04",
   /** What a new workspace gets during its trial, and what a sample workspace gets. */
   trial: { id: "trial", name: "Free trial", monthly: 0, currency: "USD", limits: { members: 5, storageMb: 1000, programs: 5, people: 1000, funders: 10 } } as Plan,
   plans: [

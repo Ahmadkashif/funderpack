@@ -5,11 +5,11 @@ import { readSheet } from "@/engine/sheet/read";
 import { peopleIn } from "@/engine/files/people-list";
 
 test("a photo taken at an angle, on a dark desk, in uneven light", async () => {
-  const on = ["Rosa Delgado", "Walter Simms", "Mei Tran", "Harold Finch", "Denise Okafor", "Luis Barrera", "Patricia Nolan", "Pat Nolan", "June Whitaker", "Gloria Mendez"];
+  const on = ["Rosa Delgado", "Walter Simms", "Mei Tran", "Harold Wexby", "Denise Okafor", "Luis Barrera", "Patricia Nolan", "Pat Nolan", "June Whitaker", "Gloria Mendez"];
   const got = (await readSheet(await openPhoto(fs.readFileSync("public/sample-sheet.jpg")), on.map((n) => ({ id: n, names: [n] }))))!;
   expect(got.roles).toEqual(["name", "time"]);
   // Lou Barrera and Edna Pruitt are not on the list, so a person decides.
-  expect(got.rows.map((r) => r.accepted)).toEqual(["Rosa Delgado", "Mei Tran", "Pat Nolan", "Walter Simms", "Gloria Mendez", "Denise Okafor", null, "June Whitaker", null, "Harold Finch"]);
+  expect(got.rows.map((r) => r.accepted)).toEqual(["Rosa Delgado", "Mei Tran", "Pat Nolan", "Walter Simms", "Gloria Mendez", "Denise Okafor", null, "June Whitaker", null, "Harold Wexby"]);
 }, 30_000);
 
 test("a pasted list: quotes, swapped columns, US dates, impossible dates and a plain list", () => {

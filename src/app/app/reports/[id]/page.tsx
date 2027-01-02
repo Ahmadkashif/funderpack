@@ -5,7 +5,7 @@ import { Do } from "@/client/account-forms";
 import { WordsForm } from "@/client/forms";
 import { Figure } from "@/client/kit";
 import { RACES } from "@/engine/report/cdbg";
-import { type Cell, type Made, notHispanic } from "@/engine/report/report";
+import { type Cell, HIDDEN, type Made, hides, notHispanic } from "@/engine/report/report";
 import { madeOf, reportRemoval, versionOf, versionsOf } from "@/product/finished";
 import { people, recordsOf } from "@/product/records";
 import { type ReportRow, blocksOf, build } from "@/product/reports";
@@ -26,10 +26,10 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     if (b.type === "words") return <section key={b.id}><h2>{b.label}</h2><p style={{ whiteSpace: "pre-wrap" }}>{b.text || <span className="soft">Nothing written yet.</span>}</p></section>;
     if (b.type === "number") return <section key={b.id} className="row apart" style={{ flexWrap: "nowrap", borderBottom: "1.5px solid var(--rule)", marginBottom: "1rem" }}><h2 style={{ margin: 0 }}>{b.label}</h2><span className="big"><Fig c={b.cells[0]} /></span></section>;
     const at = (k: string) => b.cells.find((c) => c.key === k), total = at("total")!;
-    if (b.type === "split") return <section key={b.id} className="scroll" role="region" aria-label={b.label} tabIndex={0}><table><caption><h2>{b.label}</h2></caption><tbody>{b.cells.map((c) => <tr key={c.key}><th scope="row">{c.label}</th><td className="n"><Fig c={c} label={`${b.label}, ${c.label}`} /></td></tr>)}</tbody></table></section>;
+    if (b.type === "split") return <section key={b.id} className="scroll" role="region" aria-label={b.label} tabIndex={0}><table><caption><h2>{b.label}</h2></caption><tbody>{b.cells.map((c) => <tr key={c.key}><th scope="row">{c.label}</th><td className="n"><Fig c={c} label={`${b.label}, ${c.label}`} /></td></tr>)}</tbody></table>{hides(b) && <p><small>{HIDDEN}</small></p>}</section>;
     const rows = [...RACES.map((x) => ({ value: x.value as string, label: x.label as string })), { value: "other", label: "Other" }, { value: "missing", label: "Not recorded" }].filter((x) => at(`${x.value}:not`));
     return <section key={b.id} className="scroll" role="region" aria-label={b.label} tabIndex={0}><table><caption><h2>{b.label}</h2></caption><thead><tr><th scope="col">Race</th><th scope="col" className="n">Hispanic or Latino</th><th scope="col" className="n">{notHispanic(shown)}</th></tr></thead>
-      <tbody>{rows.map((x) => <tr key={x.value}><th scope="row">{x.label}</th>{["hispanic", "not"].map((h) => <td className="n" key={h}><Fig c={at(`${x.value}:${h}`)!} /></td>)}</tr>)}<tr><th scope="row">Total</th><td className="n" colSpan={2}><Fig c={total} label={`${b.label}, total`} /></td></tr></tbody></table></section>;
+      <tbody>{rows.map((x) => <tr key={x.value}><th scope="row">{x.label}</th>{["hispanic", "not"].map((h) => <td className="n" key={h}><Fig c={at(`${x.value}:${h}`)!} /></td>)}</tr>)}<tr><th scope="row">Total</th><td className="n" colSpan={2}><Fig c={total} label={`${b.label}, total`} /></td></tr></tbody></table>{hides(b) && <p><small>{HIDDEN}</small></p>}</section>;
   };
   const downloads = <section className="sheet noprint" aria-labelledby="dl"><h2 id="dl">{old ? "Download this copy" : "Download"}</h2><div className="row">{[["docx", "Word"], ["pdf", "PDF"], ["csv", "Spreadsheet (CSV)"]].map(([f, l]) => <a className="button quiet" key={f} href={`/api/reports/${row.id}/file?as=${f}${old ? `&version=${old.id}` : ""}`} download>{l}</a>)}</div></section>;
   const paper = <article className={`sheet ${kept ? "copy" : ""}`}><p className="soft noprint">Press any number to see the records behind it.</p>{shown.blocks.map(block)}</article>;

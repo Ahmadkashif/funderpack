@@ -7,7 +7,7 @@ import sharp from "sharp";
 import { random, snap } from "./measure/make-sheet.ts";
 
 const fonts = fs.readdirSync(process.argv[2]!).filter((f) => f.endsWith(".woff2")).sort().map((f) => fontkit.create(fs.readFileSync(path.join(process.argv[2]!, f)))), rnd = random(7);
-const names = ["Rosa Delgado", "Mei Tran", "Pat Nolan", "Walter Simms", "Gloria Mendez", "Denise Okafor", "Lou Barrera", "June Whitaker", "Edna Pruitt", "Harold Finch"];
+const names = ["Rosa Delgado", "Mei Tran", "Pat Nolan", "Walter Simms", "Gloria Mendez", "Denise Okafor", "Lou Barrera", "June Whitaker", "Edna Pruitt", "Harold Wexby"];
 const W = 1700, H = 2200, x0 = 90, x1 = W - 90, mid = 1130, y0 = 330, y1 = H - 130, n = 14, rh = (y1 - y0) / (n + 1);
 const write = (text: string, i: number, x: number, y: number, size: number) => {
   const f = fonts[i % fonts.length]!, s = size / f.unitsPerEm, run = f.layout(text), tilt = (rnd() - 0.5) * 2.4; let at = 0, out = "";

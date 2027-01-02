@@ -5,7 +5,7 @@ import { Form } from "./form";
 import { send } from "./send";
 import { SamePerson } from "./forms";
 
-type Row = { id: string; row_number: number; text: string; state: "open" | "sure" | "done" | "skipped"; person_id: string | null; hasPicture: boolean; guesses: { id: string; name: string }[] };
+type Row = { id: string; row_number: number; text: string; state: "open" | "sure" | "done" | "skipped"; person_id: string | null; hasPicture: boolean; guesses: { id: string; name: string }[]; /** A question that is still open from an earlier visit to this page. */ ask: { me: string; of: Ask[] } | null };
 type Person = { id: string; code: string; name: string };
 type Ask = { id: string; why: string[] };
 
@@ -20,7 +20,7 @@ export function SheetCheck({ rows, people, by }: { rows: Row[]; people: Person[]
 }
 
 function Line({ row, people, known }: { row: Row; people: Person[]; known?: string }) {
-  const router = useRouter(), [change, setChange] = useState(false), [name, setName] = useState(row.guesses.length ? "" : row.text), [say, setSay] = useState(""), [busy, setBusy] = useState(false), [ask, setAsk] = useState<{ me: string; of: Ask[] } | null>(null);
+  const router = useRouter(), [change, setChange] = useState(false), [name, setName] = useState(row.guesses.length ? "" : row.text), [say, setSay] = useState(""), [busy, setBusy] = useState(false), [ask, setAsk] = useState(row.ask);
   const choose = async (body: unknown) => {
     setBusy(true); setSay("");
     try {
