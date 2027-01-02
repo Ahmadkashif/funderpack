@@ -28,6 +28,9 @@ test("from a photo to a city report, with one person counted once", async () => 
   const row = (await p.ok("GET", `/api/sheets/${two.id}`)).rows[0];
   const chosen = await p.ok("POST", `/api/rows/${row.id}`, { name: "Walt Simms" });
   expect(chosen.ask).toHaveLength(1);
+  // The question is still there when the sheet is opened again, until somebody answers.
+  const again = async () => (await p.ok("GET", `/api/sheets/${two.id}`)).rows[0].ask;
+  expect(await again()).toEqual(chosen.ask);
 
   const { funder } = await p.ok("POST", "/api/funders", { name: "City", layout: "city", programs: [program.id] });
   const { report } = await p.ok("POST", "/api/reports", { funder_id: funder.id, title: "Q", ...quarter });
@@ -35,7 +38,9 @@ test("from a photo to a city report, with one person counted once", async () => 
   expect((await p.ok("GET", `/api/reports/${report.id}`)).made.checks[0].text).toContain("may be the same person");
   const { choice } = await p.ok("POST", "/api/pairs", { a: chosen.person_id, b: chosen.ask[0].id, same: true });
   expect((await cells(p, report.id)).new.value.counted.value).toBe(2);
+  expect(await again()).toEqual([]);
   await p.ok("DELETE", `/api/pairs/${choice.id}`);
+  expect(await again()).toEqual(chosen.ask);
   expect((await cells(p, report.id)).new.value.counted.value).toBe(3);
 
   // A sent report keeps its numbers, and says what moved.

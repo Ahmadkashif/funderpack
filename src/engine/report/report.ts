@@ -93,6 +93,10 @@ export function makeReport(layout: Pick<Layout, 'blocks'>, r: Records, scope: Sc
   return { scope, blocks, checks }
 }
 
+/** Said under a table with hidden groups. The second one is hidden on purpose, and looks like a mistake without a word about it. */
+export const HIDDEN = 'Not shown: a small group, and at least one more, so that nobody can work it out from the total.'
+export const hides = (b: Made) => b.cells.length > 1 && b.cells.some(c => c.shown === 'not shown')
+
 /** The second column also holds people whose ethnicity nobody wrote down, and says so. */
 export const notHispanic = (r: Report) => (r.checks.some(c => c.field === 'hispanic') ? 'Not Hispanic or Latino, or not recorded' : 'Not Hispanic or Latino')
 

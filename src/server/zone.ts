@@ -1,3 +1,4 @@
+import { product } from "../../product.config.ts";
 import { db } from "./db.ts";
 
 /** Used while nobody has told us the zone. */
@@ -29,13 +30,18 @@ function daysIn(zone: string) {
   if (!f) made.set(zone, (f = new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" })));
   return f;
 }
-/** The day of a moment in this workspace, such as "2027-01-04". */
+/** When a visitor's sample was made, or null for every other workspace. Only samples have a day of their own. */
+const sampleSince = (ws: In) => (db().prepare("select created_at from workspace where id = ? and sample = 1").get(ws.id) as { created_at: string } | undefined)?.created_at ?? null;
+
+/** The day of a moment in this workspace, such as "2027-01-04". What a visitor does in a sample happens on the sample's day. */
 export function dayOf(ws: In, moment: string | number | Date): string {
+  const since = sampleSince(ws);
+  if (since && new Date(moment) >= new Date(since)) return product.sampleDay;
   const p = Object.fromEntries(daysIn(zoneOf(ws).zone).formatToParts(new Date(moment)).map((x) => [x.type, x.value]));
   return `${p.year}-${p.month}-${p.day}`;
 }
 /** Today in this workspace. Use it for every "today", every limit on a day and every date we fill in. */
-export const today = (ws: In) => dayOf(ws, Date.now());
+export const today = (ws: In) => (sampleSince(ws) ? product.sampleDay : dayOf(ws, Date.now()));
 
 const US: [zone: string, name: string][] = [["America/New_York", "Eastern"], ["America/Chicago", "Central"], ["America/Denver", "Mountain"], ["America/Phoenix", "Arizona"], ["America/Los_Angeles", "Pacific"], ["America/Anchorage", "Alaska"], ["Pacific/Honolulu", "Hawaii"]];
 /** Every zone to choose from. The one in use is always there. */

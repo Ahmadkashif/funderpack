@@ -15,6 +15,7 @@ export default function Page() {
     <Results title="People counted, when the truth is 985" head={["Way of counting", "Too many", "Wrongly joined"]} rows={[["Each spelling once", "51.1%", "Not measured"], ["Join names that are 92% alike", "26.2%", "21"], ["FunderPack, names only", "24.3%", "2"], ["FunderPack, with birth years", "21.8%", "0"], ["FunderPack, with birth dates", "4.3%", "0"]]} />
     <h2>Counting</h2><p>People are counted once in a period, however often they came. New people are those whose first visit in the program year falls in the period. The parts of a table always add up to its total, with a line for answers that were not recorded.</p>
     <h2>The city layout</h2><p>The race and income groups follow {CDBG_SOURCES.map((s, i) => <span key={s.url}>{i > 0 && " and "}<a href={s.url}>{s.title}</a></span>)}. We read both on December 31, 2026. Other cities may ask for other things, so compare with your own form.</p>
+    <p>HUD&apos;s own pages refused our automated visit, so we could not compare any line with HUD&apos;s form. That includes &ldquo;Above moderate income&rdquo; and &ldquo;Asian and White&rdquo;. Your funder&apos;s form decides. The app can&apos;t rename or remove a line in these tables. If your form has other lines, download the report as Word and change them there.</p>
     <h2>Credits</h2><p>Handwriting samples: GoodNotes Handwriting Kollection, by Lee, Chung and Lee, under CC BY 4.0. Letter reading: PP-OCRv5 by PaddlePaddle, under Apache 2.0. Made-up records: the FEBRL data sets.</p>
   </div></Site>;
 }

@@ -13,7 +13,7 @@ export function docx(d: Doc): Uint8Array<ArrayBuffer> {
     const tr = (r: string[], top: boolean) => `<w:tr>${top ? "<w:trPr><w:tblHeader/></w:trPr>" : ""}${r.map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${i ? rest : first}" w:type="dxa"/></w:tcPr><w:p>${i ? '<w:pPr><w:jc w:val="right"/></w:pPr>' : ""}${run(c, top)}</w:p></w:tc>`).join("")}</w:tr>`;
     return `<w:tbl><w:tblPr><w:tblW w:w="9360" w:type="dxa"/><w:tblBorders>${["top", "bottom", "insideH"].map((b) => `<w:${b} w:val="single" w:sz="6" w:space="0" w:color="B9C5E6"/>`).join("")}</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${first}"/>${`<w:gridCol w:w="${rest}"/>`.repeat(n - 1)}</w:tblGrid>${head ? tr(head, true) : ""}${rows.map((r) => tr(r, false)).join("")}</w:tbl><w:p/>`;
   };
-  const body = [para(d.title, "Title"), para(`${d.organization} for ${d.funder}`), para(d.period), ...d.parts.map((p) => para(p.title, "Heading1") + (p.rows ? table(p.rows, p.head) : (p.text || "").split(/\n+/).map((t) => para(t)).join(""))), para(d.foot)].join("");
+  const body = [para(d.title, "Title"), para(`${d.organization} for ${d.funder}`), para(d.period), ...d.parts.map((p) => para(p.title, "Heading1") + (p.rows ? table(p.rows, p.head) + (p.note ? para(p.note) : "") : (p.text || "").split(/\n+/).map((t) => para(t)).join(""))), para(d.foot)].join("");
   const ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', top = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const style = (id: string, name: string, size: number, before: number) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="${before}" w:after="100"/>${id === "Heading1" ? '<w:outlineLvl w:val="0"/>' : ""}</w:pPr><w:rPr><w:b/><w:color w:val="14205A"/><w:sz w:val="${size}"/></w:rPr></w:style>`;
   return zipSync({
@@ -47,10 +47,11 @@ export async function pdf(d: Doc): Promise<Uint8Array<ArrayBuffer>> {
       lines.forEach((l, j) => page.drawText(l, { x: M, y: y - 15 - j * 13, size: 10.5, font: f, color: text })); y -= deep * 13;
       y -= 7;
     }
+    if (p.note) { y -= 2; write(p.note, plain, 9, 3); }
   }
   y -= 14; write(d.foot, plain, 9, 3);
   return new Uint8Array(await doc.save());
 }
 
 const cell = (s: string) => { const t = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return /[",\n\r]/.test(t) ? `"${t.replaceAll('"', '""')}"` : t; };
-export const csv = (d: Doc) => `\ufeff${[["Section", "Line", "Value", "Second value"], ["Report", d.title, d.period], ...d.parts.flatMap((p) => (p.rows ? [...(p.head ? [[p.title, ...p.head]] : []), ...p.rows.map((r) => [p.title, ...r])] : [[p.title, p.text ?? ""]]))].map((r) => r.map(cell).join(",")).join("\r\n")}\r\n`;
+export const csv = (d: Doc) => `\ufeff${[["Section", "Line", "Value", "Second value"], ["Report", d.title, d.period], ...d.parts.flatMap((p) => (p.rows ? [...(p.head ? [[p.title, ...p.head]] : []), ...p.rows.map((r) => [p.title, ...r]), ...(p.note ? [[p.title, p.note]] : [])] : [[p.title, p.text ?? ""]]))].map((r) => r.map(cell).join(",")).join("\r\n")}\r\n`;

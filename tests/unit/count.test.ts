@@ -3,7 +3,7 @@ import { Counter, type Records, ageOn, hideSmall, yearStartFor } from '../../src
 
 const r: Records = {
   people: [
-    { id: 'p1', code: 'P-1', birth: '1950-06-15', zip: '06040', answers: { race: 'white' } },
+    { id: 'p1', code: 'P-1', birth: '1950-06-15', zip: '69901', answers: { race: 'white' } },
     { id: 'p2', code: 'P-2', birth: '2015', answers: { race: 'black' } },
     { id: 'p3', code: 'P-3', answers: {} },
   ],

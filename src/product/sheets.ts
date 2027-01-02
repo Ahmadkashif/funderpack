@@ -20,6 +20,19 @@ export function picture(ws: Space, rowId: string): Buffer {
   return openBytes(ws.id, r.picture);
 }
 
+/** Questions about people who were added from this sheet, until somebody answers. Found again on every visit, so a page that is loaded again still asks. */
+export function asked(ws: Space, rows: Line[]): Map<string, { me: string; of: { id: string; why: string[] }[] }> {
+  const reg = register(ws), { list, of } = wholePeople(ws), by = new Map(list.map((p) => [p.id, p])), out = new Map<string, { me: string; of: { id: string; why: string[] }[] }>();
+  for (const r of rows) {
+    const me = r.state === "done" && r.person_id ? by.get(of.get(r.person_id) ?? "") : undefined;
+    // Somebody who was on file before this sheet is asked about on the People page.
+    if (!me || me.id !== r.person_id || ws.data.list("visit", { where: { person_id: me.id }, limit: 2 }).length !== 1) continue;
+    const found = reg.find({ name: me.name, birth: me.birth, phone: me.phone, zip: me.zip }, me.id).slice(0, 3).map(({ id, why }) => ({ id, why }));
+    if (found.length) out.set(r.id, { me: me.id, of: found });
+  }
+  return out;
+}
+
 /** Reads the photo. Safe to run again after the corners or the columns were corrected. */
 export async function readPhoto(ws: Space, id: string, fix: { corners?: Corners; roles?: Role[]; header?: number } = {}): Promise<SheetRow> {
   const s = sheet(ws, id);
